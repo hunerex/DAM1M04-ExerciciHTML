@@ -130,3 +130,33 @@ menu-check:checked + .menu-boton span:nth-child(1) {
     transform: scaleX(0);
     transform-origin: left;
 }
+
+
+/* Animacion de la barra */
+@supports (animation-timeline: scroll()) {
+    .progreso {
+        animation: progreso linear both;
+        animation-timeline: scroll(root);
+    }
+
+    .revelar {
+        animation: aparecer linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+@keyframes progreso {
+    to { transform: scaleX(1); }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
