@@ -8,3 +8,125 @@
     --gris-oscuro: #555555;
     --gris-claro: #DDDDDD;
 }
+/*  BASE  */
+body {
+    margin: 0;
+    background-color: var(--blanco);
+    color: var(--negro);
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1, h2, h3 {
+    font-weight: normal;
+}
+
+/*  CABECERA  */
+
+.cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 5%;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--negro);
+    text-decoration: none;
+}
+
+.marca img {
+    width: 40px;
+    height: 40px;
+}
+
+.cabecera ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.cabecera a {
+    color: var(--gris-oscuro);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+/*  MENÚ HAMBURGUESA  */
+
+.menu-check {
+    position: absolute;
+    opacity: 0;
+}
+
+.menu-boton {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+}
+
+.menu-boton span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background-color: var(--negro);
+    transition: transform 0.3s, opacity 0.3s;
+}
+/* Menu movil, las tres lineas de menu se convierto en una x para mejor estetica!! */
+
+menu-check:checked + .menu-boton span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-check:checked + .menu-boton span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-check:checked + .menu-boton span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.menu-check:focus-visible + .menu-boton {
+    outline: 2px solid var(--negro);
+}
+
+/*  BARRA DE PROGRESO Y APARICIÓN AL HACER SCROLL  */
+.progreso {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--negro);
+    transform: scaleX(0);
+    transform-origin: left;
+}
