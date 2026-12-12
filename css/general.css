@@ -129,6 +129,188 @@ h1, h2, h3 {
     color: var(--blanco);
 }
 
+
+
+/* ===== CABECERA ===== */
+
+.cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 5%;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--negro);
+    text-decoration: none;
+}
+
+.marca img {
+    width: 40px;
+    height: 40px;
+}
+
+.cabecera ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.menu a {
+    color: var(--gris-oscuro);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+/* Página activa */
+.menu a:hover,
+.menu a.activa {
+    color: var(--negro);
+    border-color: var(--negro);
+}
+
+
+/* ===== MENÚ HAMBURGUESA (solo en móvil) ===== */
+
+.menu-check {
+    position: absolute;
+    opacity: 0;
+}
+
+.menu-boton {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+}
+
+.menu-boton span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background-color: var(--negro);
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Las tres rayas se convierten en una X */
+.menu-check:checked + .menu-boton span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-check:checked + .menu-boton span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-check:checked + .menu-boton span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.menu-check:focus-visible + .menu-boton {
+    outline: 2px solid var(--negro);
+}
+
+
+/* ===== BARRA DE PROGRESO Y APARICIÓN AL HACER SCROLL ===== */
+
+.progreso {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--negro);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+/* Solo en navegadores que lo soportan (Chrome, Edge) */
+@supports (animation-timeline: scroll()) {
+    .progreso {
+        animation: progreso linear both;
+        animation-timeline: scroll(root);
+    }
+
+    .revelar {
+        animation: aparecer linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+@keyframes progreso {
+    to { transform: scaleX(1); }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ===== MÓVIL ===== */
+
+@media (max-width: 768px) {
+    .menu-boton {
+        display: flex;
+    }
+
+    .menu {
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s;
+    }
+
+    .menu-check:checked ~ .menu {
+        max-height: 300px;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 0;
+    }
+
+    .menu a {
+        display: block;
+        padding: 12px 0;
+    }
+
+    .pagina-portada h1 {
+        font-size: 64px;
+    }
+
+    .seccion-titulo {
+        font-size: 52px;
+    }
+}
+
 /* ===== PIE ===== */
 
 .pie {
