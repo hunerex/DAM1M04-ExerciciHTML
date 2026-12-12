@@ -310,6 +310,76 @@ h1, h2, h3 {
         font-size: 52px;
     }
 }
+
+/* ===== INTERRUPTOR (checkbox + :checked) ===== */
+
+.interruptor-check {
+    position: absolute;
+    opacity: 0;
+}
+
+.interruptor {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--gris-oscuro);
+    cursor: pointer;
+}
+
+.interruptor-pista {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    border-radius: 13px;
+    background-color: var(--gris-claro);
+    transition: background-color 0.3s;
+}
+
+.interruptor-pista::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--blanco);
+    transition: transform 0.3s;
+}
+
+/* El interruptor puede estar en cualquier parte después de la casilla */
+.interruptor-check:checked ~ * .interruptor-pista {
+    background-color: var(--negro);
+}
+
+.interruptor-check:checked ~ * .interruptor-pista::after {
+    transform: translateX(20px);
+}
+
+.interruptor-check:focus-visible ~ * .interruptor-pista {
+    outline: 2px solid var(--negro);
+    outline-offset: 3px;
+}
+
+
+/* ===== MENOS MOVIMIENTO ===== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .revelar,
+    .progreso {
+        animation: none !important;
+    }
+}
+
 /* ===== PIE ===== */
 
 .pie {
