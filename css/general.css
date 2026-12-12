@@ -1,3 +1,5 @@
+/* ===== VARIABLES (colores de la web) ===== */
+
 :root {
     --negro: #101010;
     --blanco: #FFFFFF;
@@ -8,7 +10,10 @@
     --gris-oscuro: #555555;
     --gris-claro: #DDDDDD;
 }
-/*  BASE  */
+
+
+/* ===== BASE ===== */
+
 body {
     margin: 0;
     background-color: var(--blanco);
@@ -29,136 +34,14 @@ h1, h2, h3 {
     font-weight: normal;
 }
 
-/*  CABECERA  */
-
-.cabecera {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 5%;
-    background-color: rgba(255, 255, 255, 0.9);
+/* Letra de máquina de escribir */
+.maquina {
+    font-family: 'Special Elite', 'Courier New', monospace;
 }
 
-.marca {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Bebas Neue', Impact, sans-serif;
-    font-size: 28px;
-    letter-spacing: 1px;
-    color: var(--negro);
-    text-decoration: none;
-}
-
-.marca img {
-    width: 40px;
-    height: 40px;
-}
-
-.cabecera ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
-}
-
-.cabecera a {
-    color: var(--gris-oscuro);
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 15px;
-    border-bottom: 2px solid transparent;
-    transition: color 0.3s, border-color 0.3s;
-}
-
-/*  MENÚ HAMBURGUESA  */
-
-.menu-check {
-    position: absolute;
-    opacity: 0;
-}
-
-.menu-boton {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    width: 44px;
-    height: 44px;
-    cursor: pointer;
-}
-
-.menu-boton span {
-    display: block;
-    width: 26px;
-    height: 2px;
-    background-color: var(--negro);
-    transition: transform 0.3s, opacity 0.3s;
-}
-/* Menu movil, las tres lineas de menu se convierto en una x para mejor estetica!! */
-
-menu-check:checked + .menu-boton span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-}
-
-.menu-check:checked + .menu-boton span:nth-child(2) {
-    opacity: 0;
-}
-
-.menu-check:checked + .menu-boton span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-}
-
-.menu-check:focus-visible + .menu-boton {
+:focus-visible {
     outline: 2px solid var(--negro);
-}
-
-/*  BARRA DE PROGRESO Y APARICIÓN AL HACER SCROLL  */
-.progreso {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 3px;
-    background-color: var(--negro);
-    transform: scaleX(0);
-    transform-origin: left;
-}
-
-
-/* Animacion de la barra */
-@supports (animation-timeline: scroll()) {
-    .progreso {
-        animation: progreso linear both;
-        animation-timeline: scroll(root);
-    }
-
-    .revelar {
-        animation: aparecer linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 30%;
-    }
-}
-
-@keyframes progreso {
-    to { transform: scaleX(1); }
-}
-
-@keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: translateY(40px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    outline-offset: 3px;
 }
 
 
@@ -183,6 +66,68 @@ menu-check:checked + .menu-boton span:nth-child(1) {
     color: var(--gris-oscuro);
 }
 
+
+/* ===== TÍTULOS DE SECCIÓN ===== */
+
+.etiqueta {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gris);
+}
+
+.seccion-titulo {
+    margin: 0;
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 72px;
+    line-height: 1;
+    text-align: center;
+}
+
+.seccion-sub {
+    margin: 10px 0 50px;
+    text-align: center;
+    color: var(--gris);
+}
+
+.contenido {
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+
+/* ===== BOTONES ===== */
+
+.boton {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 14px 32px;
+    background-color: var(--negro);
+    color: var(--blanco);
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    border: 2px solid var(--negro);
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.boton:hover {
+    background-color: var(--blanco);
+    color: var(--negro);
+}
+
+.boton-borde {
+    background-color: transparent;
+    color: var(--negro);
+}
+
+.boton-borde:hover {
+    background-color: var(--negro);
+    color: var(--blanco);
+}
 
 /* ===== PIE ===== */
 
