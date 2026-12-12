@@ -29,8 +29,159 @@
         </nav>
         <span class="progreso" aria-hidden="true"></span>
     </header>
-    
     <main>
+        <section class="pagina-portada">
+            <p class="etiqueta">Discografía</p>
+            <h1>Música</h1>
+            <p>De las primeras mixtapes como K-Dot hasta GNX. Elige una pestaña y pasa el ratón por las portadas.</p>
+        </section>
+
+        <section class="musica">
+            <div class="contenido">
+                <!-- Pestañas sin JavaScript: radio + :checked -->
+                <input type="radio" name="pestana" id="tab-albumes" class="pestana-radio" checked>
+                <input type="radio" name="pestana" id="tab-sencillos" class="pestana-radio">
+                <input type="radio" name="pestana" id="tab-mixtapes" class="pestana-radio">
+
+                <div class="pestanas">
+                    <label for="tab-albumes">Álbumes</label>
+                    <label for="tab-sencillos">Sencillos</label>
+                    <label for="tab-mixtapes">Mixtapes</label>
+                </div>
+
+                <!-- ÁLBUMES -->
+                <div class="panel panel-albumes">
+                    <article class="disco-tarjeta">
+                        <img src="img/albums/section80.jpg" alt="Portada de Section.80" width="200" height="200">
+                        <p class="anio">2011</p>
+                        <h2>Section.80</h2>
+                        <p>Su primer álbum, publicado con Top Dawg Entertainment. Habla de la generación que creció en los años ochenta.</p>
+                    </article>
+                    <article class="disco-tarjeta">
+                        <img src="img/albums/gkmc.jpg" alt="Portada de good kid, m.A.A.d city" width="600" height="600">
+                        <p class="anio">2012</p>
+                        <h2>good kid, m.A.A.d city</h2>
+                        <p>Una película en forma de disco: un día en la vida de un adolescente de Compton. Lo convirtió en una estrella.</p>
+                    </article>
+                    <article class="disco-tarjeta">
+                        <img src="img/albums/tpab.jpg" alt="Portada de To Pimp a Butterfly" width="200" height="200">
+                        <p class="anio">2015</p>
+                        <h2>To Pimp a Butterfly</h2>
+                        <p>Jazz, funk y poesía para hablar de racismo, fama y depresión. «Alright» se convirtió en un himno.</p>
+                    </article>
+                    <article class="disco-tarjeta">
+                        <img src="img/albums/untitled.jpg" alt="Portada de untitled unmastered." width="200" height="200">
+                        <p class="anio">2016</p>
+                        <h2>untitled unmastered.</h2>
+                        <p>Recopilación de maquetas sin título grabadas durante la época de To Pimp a Butterfly.</p>
+                    </article>
+                    <article class="disco-tarjeta">
+                        <img src="img/albums/damn.jpg" alt="Portada de DAMN." width="200" height="200">
+                        <p class="anio">2017</p>
+                        <h2>DAMN.</h2>
+                        <p>Su disco más directo. En 2018 ganó el Premio Pulitzer de Música, algo que nunca había conseguido un disco de rap.</p>
+                    </article>
+                    <article class="disco-tarjeta">
+                        <img src="img/albums/mrmorale.jpg" alt="Portada de Mr. Morale and the Big Steppers" width="200" height="200">
+                        <p class="anio">2022</p>
+                        <h2>Mr. Morale &amp; the Big Steppers</h2>
+                        <p>Doble álbum muy personal sobre terapia, familia y traumas. Fue su último disco con Top Dawg Entertainment.</p>
+                    </article>
+                    <article class="disco-tarjeta">
+                        <img src="img/albums/gnx.jpg" alt="Portada de GNX" width="600" height="600">
+                        <p class="anio">2024</p>
+                        <h2>GNX</h2>
+                        <p>Publicado por sorpresa, celebra el sonido de la Costa Oeste. Mejor Álbum de Rap en los Grammy de 2026.</p>
+                    </article>
+                </div>
+
+                <!-- SENCILLOS -->
+                <div class="panel panel-sencillos">
+                    <article class="disco-tarjeta">
+                        <img src="img/albums/gkmc.jpg" alt="Portada de good kid, m.A.A.d city, disco de Swimming Pools" width="600" height="600">
+                        <p class="anio">2012 · good kid, m.A.A.d city</p>
+                        <h2>Swimming Pools (Drank)</h2>
+                        <p>Su primer gran éxito, una crítica a la presión social para beber.</p>
+                    </article>
+                    <article class="disco-tarjeta">
+                        <img src="img/albums/tpab.jpg" alt="Portada de To Pimp a Butterfly, disco de Alright" width="200" height="200">
+                        <p class="anio">2015 · To Pimp a Butterfly</p>
+                        <h2>Alright</h2>
+                        <p>Un mensaje de esperanza que se cantó en muchas protestas sociales.</p>
+                    </article>
+                    <article class="disco-tarjeta">
+                        <img src="img/albums/damn.jpg" alt="Portada de DAMN., disco de HUMBLE." width="200" height="200">
+                        <p class="anio">2017 · DAMN.</p>
+                        <h2>HUMBLE.</h2>
+                        <p>Su primer número uno como artista principal en el Billboard Hot 100.</p>
+                    </article>
+                    <article class="disco-tarjeta">
+                        <img src="img/albums/gnx.jpg" alt="Portada de GNX, disco de luther" width="600" height="600">
+                        <p class="anio">2025 · GNX</p>
+                        <h2>luther (con SZA)</h2>
+                        <p>Ganó Grabación del Año en los Grammy de 2026.</p>
+                    </article>
+                </div>
+
+                <!-- MIXTAPES -->
+                <div class="panel panel-mixtapes">
+                    <article class="disco-tarjeta">
+                        <img src="img/mixtapes/ynic.jpg" alt="Portada de Y.N.I.C." width="200" height="200">
+                        <p class="anio">2004</p>
+                        <h2>Y.N.I.C.</h2>
+                        <p>Su primera mixtape, con 16 años y firmando como K-Dot.</p>
+                    </article>
+                    <article class="disco-tarjeta">
+                        <img src="img/mixtapes/training-day.jpg" alt="Portada de Training Day" width="200" height="200">
+                        <p class="anio">2005</p>
+                        <h2>Training Day</h2>
+                        <p>Segunda mixtape como K-Dot, ya con Top Dawg Entertainment.</p>
+                    </article>
+                    <article class="disco-tarjeta">
+                        <img src="img/mixtapes/no-sleep-til-nyc.jpg" alt="Portada de No Sleep 'Til NYC" width="200" height="200">
+                        <p class="anio">2007</p>
+                        <h2>No Sleep 'Til NYC</h2>
+                        <p>Mixtape compartida con Jay Rock, compañero de sello.</p>
+                    </article>
+                    <article class="disco-tarjeta">
+                        <img src="img/mixtapes/c4.jpg" alt="Portada de C4" width="200" height="200">
+                        <p class="anio">2009</p>
+                        <h2>C4</h2>
+                        <p>Su última mixtape como K.Dot, inspirada en Lil Wayne.</p>
+                    </article>
+                    <article class="disco-tarjeta">
+                        <img src="img/mixtapes/kendrick-lamar-ep.jpg" alt="Portada de Kendrick Lamar EP" width="200" height="200">
+                        <p class="anio">2009</p>
+                        <h2>Kendrick Lamar EP</h2>
+                        <p>El primer trabajo con su nombre real.</p>
+                    </article>
+                    <article class="disco-tarjeta">
+                        <img src="img/mixtapes/overly-dedicated.jpg" alt="Portada de Overly Dedicated" width="200" height="200">
+                        <p class="anio">2010</p>
+                        <h2>Overly Dedicated</h2>
+                        <p>La mixtape que llamó la atención de Dr. Dre.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPRODUCTOR -->
+        <section class="reproductor">
+            <div class="contenido reproductor-interior revelar">
+                <div class="reproductor-texto">
+                    <p class="etiqueta">Escuchar</p>
+                    <h2 class="seccion-titulo">Dale al play</h2>
+                    <p>Sus canciones más escuchadas en Spotify.</p>
+                    <a class="boton" href="https://open.spotify.com/artist/2YZyLoL8N0Wb9xBt1NhZWg">Abrir en Spotify</a>
+                </div>
+                <iframe title="Reproductor de Spotify de Kendrick Lamar"
+                    src="https://open.spotify.com/embed/artist/2YZyLoL8N0Wb9xBt1NhZWg"
+                    width="100%" height="380" loading="lazy"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            </div>
+        </section>
+    <main>
+
     </main>
     <footer class="pie">
         <p class="pie-marca">GNX <span>Kendrick Lamar</span></p>

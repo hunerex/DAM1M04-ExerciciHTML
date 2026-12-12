@@ -30,7 +30,149 @@
         <span class="progreso" aria-hidden="true"></span>
     </header>
     <main>
+        <!-- Interruptor 2: activa o desactiva los efectos visuales de esta página -->
+        <input type="checkbox" id="efectos" class="interruptor-check" checked>
+
+        <section class="pagina-portada">
+            <p class="etiqueta">Biografía</p>
+            <h1>Historia</h1>
+            <p>De K-Dot, el chico de Compton, al rapero con más premios Grammy de la historia.</p>
+            <div class="portada-interruptor">
+                <label for="efectos" class="interruptor">
+                    <span class="interruptor-pista" aria-hidden="true"></span>
+                    Efectos visuales
+                </label>
+            </div>
+        </section>
+
+        <!-- CARRUSEL SIN JAVASCRIPT (radio + :checked) -->
+        <section class="carrusel-seccion">
+            <div class="contenido carrusel">
+                <input type="radio" name="carrusel" id="c1" class="carrusel-radio" checked aria-label="Etapa 2005">
+                <input type="radio" name="carrusel" id="c2" class="carrusel-radio" aria-label="Etapa 2012">
+                <input type="radio" name="carrusel" id="c3" class="carrusel-radio" aria-label="Etapa 2017">
+                <input type="radio" name="carrusel" id="c4" class="carrusel-radio" aria-label="Etapa 2022">
+                <input type="radio" name="carrusel" id="c5" class="carrusel-radio" aria-label="Etapa 2025">
+
+                <div class="carrusel-ventana">
+                    <ul class="carrusel-pista">
+                        <li class="diapositiva">
+                            <img src="img/mixtapes/training-day.jpg" alt="Portada de la mixtape Training Day" width="200" height="200">
+                            <div class="diapositiva-texto">
+                                <p class="etiqueta">2005 · K-Dot</p>
+                                <h2>El chico de Compton</h2>
+                                <p>Firmando como K-Dot, publica sus primeras mixtapes. En 2005 lo ficha el sello Top Dawg Entertainment.</p>
+                                <div class="flechas">
+                                    <label for="c5">←</label><label for="c2">→</label>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="diapositiva">
+                            <img src="img/albums/gkmc.jpg" alt="Portada de good kid, m.A.A.d city" width="600" height="600">
+                            <div class="diapositiva-texto">
+                                <p class="etiqueta">2012 · El salto</p>
+                                <h2>good kid, m.A.A.d city</h2>
+                                <p>Su primer disco con Aftermath, el sello de Dr. Dre. Lo coloca entre los grandes del rap.</p>
+                                <div class="flechas">
+                                    <label for="c1">←</label><label for="c3">→</label>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="diapositiva">
+                            <img src="img/albums/damn.jpg" alt="Portada de DAMN." width="200" height="200">
+                            <div class="diapositiva-texto">
+                                <p class="etiqueta">2017 · Pulitzer</p>
+                                <h2>DAMN.</h2>
+                                <p>En 2018 gana el Premio Pulitzer de Música: es la primera vez que lo consigue una obra que no es de música clásica ni de jazz.</p>
+                                <div class="flechas">
+                                    <label for="c2">←</label><label for="c4">→</label>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="diapositiva">
+                            <img src="img/albums/mrmorale.jpg" alt="Portada de Mr. Morale and the Big Steppers" width="200" height="200">
+                            <div class="diapositiva-texto">
+                                <p class="etiqueta">2022 · Mirarse por dentro</p>
+                                <h2>Mr. Morale &amp; the Big Steppers</h2>
+                                <p>Su disco más personal, sobre terapia y familia. Cierra su etapa en Top Dawg Entertainment.</p>
+                                <div class="flechas">
+                                    <label for="c3">←</label><label for="c5">→</label>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="diapositiva">
+                            <img class="foto-superbowl" src="img/superbowl.jpg" alt="Kendrick Lamar sobre el Buick GNX en la Super Bowl LIX" width="1600" height="1097">
+                            <div class="diapositiva-texto">
+                                <p class="etiqueta">2025 · Super Bowl LIX</p>
+                                <h2>El mayor escenario</h2>
+                                <p>Protagoniza el descanso de la Super Bowl en Nueva Orleans y sale de gira por estadios con SZA.</p>
+                                <div class="flechas">
+                                    <label for="c4">←</label><label for="c1">→</label>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="puntos">
+                    <label for="c1">2005</label>
+                    <label for="c2">2012</label>
+                    <label for="c3">2017</label>
+                    <label for="c4">2022</label>
+                    <label for="c5">2025</label>
+                </div>
+            </div>
+        </section>
+
+        <!-- BIOGRAFÍA -->
+        <section class="biografia">
+            <div class="contenido">
+                <h2 class="seccion-titulo">Su vida</h2>
+                <p class="seccion-sub">Inicios, evolución y premios.</p>
+                <div class="columnas">
+                    <div class="columna revelar">
+                        <h3>Inicios</h3>
+                        <p>Kendrick Lamar Duckworth nació el 17 de junio de 1987 en Compton, California. De niño vio a Dr. Dre y 2Pac grabar un videoclip en su barrio, y ese día decidió que quería hacer música.</p>
+                        <p>En 2005 firmó con el sello Top Dawg Entertainment y, con Ab-Soul, Jay Rock y ScHoolboy Q, formó el grupo Black Hippy.</p>
+                    </div>
+                    <div class="columna revelar">
+                        <h3>Evolución</h3>
+                        <p>Cada disco suena distinto: el cine de barrio de good kid, m.A.A.d city, el jazz de To Pimp a Butterfly, la fuerza de DAMN. y la confesión de Mr. Morale &amp; the Big Steppers.</p>
+                        <p>En 2020 fundó la agencia creativa pgLang. En 2024 publicó «Not Like Us» y el álbum GNX.</p>
+                    </div>
+                    <div class="columna revelar">
+                        <h3>Premios</h3>
+                        <ul class="premios">
+                            <li><strong>27</strong> premios Grammy, más que ningún otro rapero.</li>
+                            <li><strong>1</strong> Premio Pulitzer de Música (2018).</li>
+                            <li><strong>5</strong> Grammy en 2025 con «Not Like Us».</li>
+                            <li><strong>5</strong> Grammy en 2026, entre ellos Grabación del Año por «luther».</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LÍNEA TEMPORAL -->
+        <section class="linea-seccion">
+            <h2 class="seccion-titulo">Línea temporal</h2>
+            <p class="seccion-sub">Los momentos clave de su carrera.</p>
+            <ol class="linea">
+                <li class="hito"><span class="hito-anio">1987</span> Nace en Compton, California.</li>
+                <li class="hito"><span class="hito-anio">2004</span> Primera mixtape como K-Dot.</li>
+                <li class="hito"><span class="hito-anio">2005</span> Firma con Top Dawg Entertainment.</li>
+                <li class="hito"><span class="hito-anio">2011</span> Section.80, su primer álbum.</li>
+                <li class="hito"><span class="hito-anio">2012</span> good kid, m.A.A.d city.</li>
+                <li class="hito"><span class="hito-anio">2015</span> To Pimp a Butterfly.</li>
+                <li class="hito"><span class="hito-anio">2018</span> Premio Pulitzer de Música por DAMN.</li>
+                <li class="hito"><span class="hito-anio">2022</span> Mr. Morale &amp; the Big Steppers.</li>
+                <li class="hito"><span class="hito-anio">2024</span> «Not Like Us» y GNX.</li>
+                <li class="hito"><span class="hito-anio">2025</span> Super Bowl LIX en Nueva Orleans.</li>
+                <li class="hito"><span class="hito-anio">2026</span> Récord: 27 premios Grammy.</li>
+            </ol>
+        </section>
     </main>
+    
     <footer class="pie">
         <p class="pie-marca">GNX <span>Kendrick Lamar</span></p>
         <ul class="redes">
