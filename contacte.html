@@ -30,8 +30,83 @@
         </nav>
         <span class="progreso" aria-hidden="true"></span>
     </header>
-
     <main>
+        <section class="pagina-portada">
+            <p class="etiqueta">Prensa, colaboraciones y fans</p>
+            <h1>Contacto</h1>
+            <p>Escríbenos y te responderemos lo antes posible. Los datos de contacto de esta página son ficticios.</p>
+        </section>
+
+        <section class="contacto">
+            <div class="contenido contacto-interior">
+                <!-- DATOS DE CONTACTO -->
+                <div class="datos">
+                    <h2>Dónde encontrarnos</h2>
+                    <ul>
+                        <li>
+                            <span>Dirección (ficticia)</span>
+                            <address>Passeig de Gràcia, 1<br>08007 Barcelona</address>
+                        </li>
+                        <li>
+                            <span>Teléfono (ficticio)</span>
+                            <a href="tel:+34900000000">+34 900 000 000</a>
+                        </li>
+                        <li>
+                            <span>Correo (ficticio)</span>
+                            <a href="mailto:contacto@kendrick-proyecto.example">contacto@kendrick-proyecto.example</a>
+                        </li>
+                    </ul>
+                    <iframe class="mapa" title="Mapa de Google con la dirección ficticia"
+                        src="https://www.google.com/maps?q=Passeig+de+Gr%C3%A0cia+1,+Barcelona&amp;output=embed"
+                        width="600" height="320" loading="lazy"></iframe>
+                </div>
+
+                <!-- FORMULARIO -->
+                <form class="formulario" action="#" method="post">
+                    <h2>Envíanos un mensaje</h2>
+                    <p class="ayuda">Los campos con * son obligatorios. El formulario no envía datos a ningún servidor.</p>
+
+                    <div class="campo">
+                        <label for="nombre">Nombre *</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required
+                            minlength="2" maxlength="60" pattern="[A-Za-zÀ-ÿ ]{2,60}" autocomplete="name">
+                        <span class="error">Solo letras, mínimo 2.</span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Teléfono *</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="600 123 456" required
+                            pattern="[6-9][0-9]{2} ?[0-9]{3} ?[0-9]{3}" autocomplete="tel">
+                        <span class="error">Escribe 9 cifras, por ejemplo 600 123 456.</span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correo">Correo electrónico *</label>
+                        <input type="email" id="correo" name="correo" placeholder="nombre@correo.com" required autocomplete="email">
+                        <span class="error">Escribe un correo válido.</span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="motivo">Motivo de contacto *</label>
+                        <select id="motivo" name="motivo" required>
+                            <option value="">Elige una opción</option>
+                            <option value="prensa">Prensa y entrevistas</option>
+                            <option value="colaboracion">Colaboraciones</option>
+                            <option value="conciertos">Conciertos y entradas</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensaje">Mensaje *</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje (mínimo 20 caracteres)" required minlength="20"></textarea>
+                        <span class="error">Mínimo 20 caracteres.</span>
+                    </div>
+
+                    <button type="submit" class="boton">Enviar mensaje</button>
+                </form>
+            </div>
+        </section>
     </main>
 
     <footer class="pie">

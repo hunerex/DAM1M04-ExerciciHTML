@@ -1,0 +1,171 @@
+/* =========================================================
+   contacte.css — Página de contacto
+   ========================================================= */
+
+.contacto {
+    padding: 70px 5% 90px;
+}
+
+.contacto-interior {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px 70px;
+}
+
+.datos,
+.formulario {
+    flex: 1;
+    min-width: 290px;
+}
+
+.datos h2,
+.formulario h2 {
+    margin: 0 0 20px;
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 40px;
+    line-height: 1.1;
+}
+
+
+/* ===== DATOS ===== */
+
+.datos ul {
+    margin: 0 0 30px;
+    padding: 0;
+    list-style: none;
+}
+
+.datos li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+.datos span {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gris);
+}
+
+.datos address {
+    font-style: normal;
+}
+
+.datos a {
+    color: var(--negro);
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    transition: color 0.3s;
+}
+
+.datos a:hover {
+    color: var(--gris);
+}
+
+.mapa {
+    width: 100%;
+    height: 320px;
+    border: 0;
+    filter: grayscale(100%);
+    transition: filter 0.5s;
+}
+
+.mapa:hover {
+    filter: grayscale(0%);
+}
+
+
+/* ===== FORMULARIO ===== */
+
+.formulario {
+    padding: 36px;
+    background-color: var(--crema);
+}
+
+.ayuda {
+    margin-top: -10px;
+    font-size: 14px;
+    color: var(--gris-oscuro);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.campo label {
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    padding: 12px 14px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 16px;
+    background-color: var(--blanco);
+    border: 2px solid #CCCCCC;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Al hacer clic en un campo */
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: var(--negro);
+    box-shadow: 0 0 0 4px rgba(16, 16, 16, 0.12);
+    animation: foco 0.3s;
+}
+
+@keyframes foco {
+    50% { transform: translateY(-3px); }
+}
+
+/* Campo correcto (solo si ya se ha escrito algo) */
+.campo input:not(:placeholder-shown):valid,
+.campo textarea:not(:placeholder-shown):valid,
+.campo select:valid {
+    border-color: #2E7D46;
+}
+
+/* Campo incorrecto */
+.campo input:not(:placeholder-shown):invalid,
+.campo textarea:not(:placeholder-shown):invalid {
+    border-color: var(--rojo);
+}
+
+/* Mensaje de error: oculto hasta que el campo es incorrecto */
+.error {
+    display: none;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--rojo);
+}
+
+.campo input:not(:placeholder-shown):invalid ~ .error,
+.campo textarea:not(:placeholder-shown):invalid ~ .error {
+    display: block;
+}
+
+.formulario .boton {
+    width: 100%;
+}
+
+/* El botón se ve apagado mientras falten datos */
+.formulario:invalid .boton {
+    opacity: 0.5;
+}
+
+
+/* ===== MÓVIL ===== */
+
+@media (max-width: 480px) {
+    .formulario {
+        padding: 22px;
+    }
+}
