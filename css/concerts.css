@@ -1,0 +1,201 @@
+/* =========================================================
+   concerts.css — Página de conciertos (Jairo)
+   ========================================================= */
+
+.aviso {
+    display: inline-block;
+    padding: 12px 18px;
+    border: 1px dashed var(--negro);
+    font-size: 15px;
+}
+
+.conciertos-seccion {
+    padding: 50px 5% 90px;
+}
+
+
+/* ===== FILTROS (radio + :checked) ===== */
+
+.filtro-radio {
+    position: absolute;
+    opacity: 0;
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filtros label {
+    padding: 10px 22px;
+    border: 1px solid var(--negro);
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.filtros label:hover {
+    transform: translateY(-2px);
+}
+
+/* Filtro activo */
+#f-todos:checked ~ .filtros label[for="f-todos"],
+#f-proximos:checked ~ .filtros label[for="f-proximos"],
+#f-agotados:checked ~ .filtros label[for="f-agotados"] {
+    background-color: var(--negro);
+    color: var(--blanco);
+    animation: pulsar 0.4s;
+}
+
+@keyframes pulsar {
+    50% { transform: scale(1.08); }
+}
+
+.filtro-radio:focus-visible ~ .filtros {
+    outline: 2px solid var(--negro);
+    outline-offset: 6px;
+}
+
+/* Ocultar los conciertos que no cumplen el filtro */
+#f-proximos:checked ~ .conciertos .concierto:not(.proximo),
+#f-agotados:checked ~ .conciertos .concierto:not(.agotado) {
+    display: none;
+}
+
+
+/* ===== LISTA DE CONCIERTOS ===== */
+
+.conciertos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--negro);
+}
+
+.concierto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 30px;
+    padding: 24px 10px;
+    border-bottom: 1px solid var(--gris-claro);
+    transition: background-color 0.3s, padding-left 0.3s;
+}
+
+.concierto:hover {
+    background-color: var(--crema);
+    padding-left: 24px;
+}
+
+.fecha {
+    width: 110px;
+    margin: 0;
+    font-size: 14px;
+    color: var(--gris-oscuro);
+}
+
+.fecha span {
+    display: block;
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--negro);
+}
+
+.lugar {
+    flex: 1;
+    min-width: 200px;
+}
+
+.lugar h2 {
+    margin: 0;
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 34px;
+    line-height: 1.1;
+}
+
+.lugar p {
+    margin: 0;
+    color: var(--gris-oscuro);
+}
+
+.estado {
+    width: 150px;
+    margin: 0;
+    padding: 6px 0;
+    border: 1px solid var(--negro);
+    border-radius: 20px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Conciertos agotados destacados */
+.estado-agotado {
+    background-color: var(--rojo);
+    border-color: var(--rojo);
+    color: var(--blanco);
+}
+
+.agotado .fecha span {
+    color: var(--rojo);
+}
+
+.concierto .boton {
+    width: 190px;
+    margin: 0;
+    text-align: center;
+}
+
+/* Conciertos ya celebrados */
+.pasado {
+    opacity: 0.5;
+}
+
+.boton-apagado {
+    background-color: var(--gris-claro);
+    border-color: var(--gris-claro);
+    color: var(--gris);
+    cursor: not-allowed;
+}
+
+.boton-apagado:hover {
+    background-color: var(--gris-claro);
+    color: var(--gris);
+}
+
+.info-entradas {
+    margin-top: 50px;
+    padding: 30px;
+    background-color: var(--crema);
+}
+
+.info-entradas h2 {
+    margin: 0 0 8px;
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 32px;
+}
+
+.info-entradas p {
+    margin: 0;
+}
+
+
+/* ===== MÓVIL ===== */
+
+@media (max-width: 768px) {
+    .fecha {
+        width: 80px;
+    }
+
+    .fecha span {
+        font-size: 40px;
+    }
+
+    .concierto .boton {
+        width: 100%;
+    }
+}

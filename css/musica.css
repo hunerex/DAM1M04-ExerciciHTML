@@ -1,0 +1,185 @@
+/* =========================================================
+   musica.css — Página de música (Jairo)
+   ========================================================= */
+
+.musica {
+    padding: 60px 5% 90px;
+}
+
+
+/* ===== PESTAÑAS (radio + :checked) ===== */
+
+.pestana-radio {
+    position: absolute;
+    opacity: 0;
+}
+
+.pestanas {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 50px;
+}
+
+.pestanas label {
+    padding: 12px 28px;
+    border: 1px solid var(--negro);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.pestanas label:hover {
+    background-color: var(--crema);
+}
+
+/* Pestaña activa */
+#tab-albumes:checked ~ .pestanas label[for="tab-albumes"],
+#tab-sencillos:checked ~ .pestanas label[for="tab-sencillos"],
+#tab-mixtapes:checked ~ .pestanas label[for="tab-mixtapes"] {
+    background-color: var(--negro);
+    color: var(--blanco);
+}
+
+/* Foco con teclado (las flechas cambian de pestaña) */
+#tab-albumes:focus-visible ~ .pestanas label[for="tab-albumes"],
+#tab-sencillos:focus-visible ~ .pestanas label[for="tab-sencillos"],
+#tab-mixtapes:focus-visible ~ .pestanas label[for="tab-mixtapes"] {
+    outline: 2px solid var(--negro);
+    outline-offset: 3px;
+}
+
+/* Paneles: solo se ve el de la pestaña marcada */
+.panel {
+    display: none;
+    flex-wrap: wrap;
+    gap: 40px 30px;
+}
+
+#tab-albumes:checked ~ .panel-albumes,
+#tab-sencillos:checked ~ .panel-sencillos,
+#tab-mixtapes:checked ~ .panel-mixtapes {
+    display: flex;
+    animation: mostrar 0.5s;
+}
+
+@keyframes mostrar {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ===== TARJETAS DE DISCOS ===== */
+
+.disco-tarjeta {
+    width: calc(33.33% - 20px);
+}
+
+.disco-tarjeta img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.4s, transform 0.4s, box-shadow 0.4s;
+}
+
+/* Al pasar el ratón: color y un poco más grande */
+.disco-tarjeta:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.04);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.2);
+}
+
+.anio {
+    margin: 18px 0 0;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gris);
+}
+
+.disco-tarjeta h2 {
+    margin: 4px 0 8px;
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 30px;
+    line-height: 1.1;
+}
+
+.disco-tarjeta p {
+    margin-top: 0;
+}
+
+.panel-mixtapes .disco-tarjeta {
+    width: calc(16.66% - 25px);
+}
+
+.panel-mixtapes .disco-tarjeta h2 {
+    font-size: 22px;
+}
+
+.panel-mixtapes .disco-tarjeta p:last-child {
+    font-size: 14px;
+}
+
+
+/* ===== REPRODUCTOR ===== */
+
+.reproductor {
+    background-color: var(--crema);
+    padding: 90px 5%;
+}
+
+.reproductor-interior {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px 60px;
+}
+
+.reproductor-texto {
+    flex: 1;
+    min-width: 260px;
+}
+
+.reproductor-texto .seccion-titulo {
+    margin: 6px 0 10px;
+    text-align: left;
+}
+
+.reproductor iframe {
+    flex: 1;
+    min-width: 280px;
+    border: 0;
+    border-radius: 12px;
+    background-color: var(--negro);
+}
+
+
+/* ===== MÓVIL ===== */
+
+@media (max-width: 768px) {
+    .disco-tarjeta,
+    .panel-mixtapes .disco-tarjeta {
+        width: calc(50% - 15px);
+    }
+
+    .disco-tarjeta h2 {
+        font-size: 24px;
+    }
+
+    .pestanas label {
+        padding: 12px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .disco-tarjeta {
+        width: 100%;
+    }
+}

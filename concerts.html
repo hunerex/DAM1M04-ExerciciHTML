@@ -30,7 +30,85 @@
         <span class="progreso" aria-hidden="true"></span>
     </header>
         
+
     <main>
+        <section class="pagina-portada">
+            <p class="etiqueta">Gira GNX por Europa 2026–2027</p>
+            <h1>Conciertos</h1>
+            <p>Fechas actualizadas a 26 de noviembre de 2026.</p>
+            <p class="aviso"><strong>Gira ficticia:</strong> estas fechas son inventadas para el proyecto. No son conciertos anunciados y no hay entradas a la venta.</p>
+        </section>
+
+        <section class="conciertos-seccion">
+            <div class="contenido">
+                <!-- Filtros sin JavaScript: radio + :checked -->
+                <input type="radio" name="filtro" id="f-todos" class="filtro-radio" checked>
+                <input type="radio" name="filtro" id="f-proximos" class="filtro-radio">
+                <input type="radio" name="filtro" id="f-agotados" class="filtro-radio">
+
+                <div class="filtros">
+                    <label for="f-todos">Todos (8)</label>
+                    <label for="f-proximos">Próximos (6)</label>
+                    <label for="f-agotados">Agotados (3)</label>
+                </div>
+
+                <ul class="conciertos">
+                    <li class="concierto pasado">
+                        <p class="fecha"><span>17</span> oct 2026</p>
+                        <div class="lugar"><h2>Lisboa</h2><p>Estádio da Luz</p></div>
+                        <p class="estado">Celebrado</p>
+                        <span class="boton boton-apagado">Finalizado</span>
+                    </li>
+                    <li class="concierto pasado agotado">
+                        <p class="fecha"><span>07</span> nov 2026</p>
+                        <div class="lugar"><h2>Ámsterdam</h2><p>Johan Cruijff ArenA</p></div>
+                        <p class="estado estado-agotado">Agotado</p>
+                        <span class="boton boton-apagado">Finalizado</span>
+                    </li>
+                    <li class="concierto proximo">
+                        <p class="fecha"><span>05</span> jun 2027</p>
+                        <div class="lugar"><h2>Barcelona</h2><p>Estadi Olímpic Lluís Companys</p></div>
+                        <p class="estado">Disponible</p>
+                        <a class="boton" href="#info-entradas">Comprar entradas</a>
+                    </li>
+                    <li class="concierto proximo agotado">
+                        <p class="fecha"><span>12</span> jun 2027</p>
+                        <div class="lugar"><h2>Madrid</h2><p>Riyadh Air Metropolitano</p></div>
+                        <p class="estado estado-agotado">Agotado</p>
+                        <a class="boton boton-borde" href="#info-entradas">Lista de espera</a>
+                    </li>
+                    <li class="concierto proximo">
+                        <p class="fecha"><span>19</span> jun 2027</p>
+                        <div class="lugar"><h2>París</h2><p>Stade de France</p></div>
+                        <p class="estado">Disponible</p>
+                        <a class="boton" href="#info-entradas">Comprar entradas</a>
+                    </li>
+                    <li class="concierto proximo agotado">
+                        <p class="fecha"><span>26</span> jun 2027</p>
+                        <div class="lugar"><h2>Londres</h2><p>Wembley Stadium</p></div>
+                        <p class="estado estado-agotado">Agotado</p>
+                        <a class="boton boton-borde" href="#info-entradas">Lista de espera</a>
+                    </li>
+                    <li class="concierto proximo">
+                        <p class="fecha"><span>03</span> jul 2027</p>
+                        <div class="lugar"><h2>Berlín</h2><p>Olympiastadion</p></div>
+                        <p class="estado">Últimas entradas</p>
+                        <a class="boton" href="#info-entradas">Comprar entradas</a>
+                    </li>
+                    <li class="concierto proximo">
+                        <p class="fecha"><span>10</span> jul 2027</p>
+                        <div class="lugar"><h2>Milán</h2><p>Stadio San Siro</p></div>
+                        <p class="estado">Disponible</p>
+                        <a class="boton" href="#info-entradas">Comprar entradas</a>
+                    </li>
+                </ul>
+
+                <div class="info-entradas" id="info-entradas">
+                    <h2>Venta de entradas</h2>
+                    <p>Esta gira es ficticia y forma parte de un proyecto de clase: no se pueden comprar entradas. En una web real, este botón llevaría a la ticketera oficial.</p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="pie">
