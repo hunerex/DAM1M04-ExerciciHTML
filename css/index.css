@@ -1,0 +1,495 @@
+/* =========================================================
+   index.css — Página de inicio
+   ========================================================= */
+
+/* ===== PORTADA BLANCA CON EL COCHE ===== */
+
+.portada {
+    background-color: var(--blanco);
+    min-height: calc(100vh - 70px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 0 48px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.titulo {
+    margin: 0;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: clamp(72px, 16vw, 240px);
+    line-height: 0.85;
+}
+
+.coche {
+    width: min(1100px, 92vw);
+    margin: -24px 0 0;
+    cursor: pointer;
+    outline: none;
+}
+
+.coche img {
+    width: 100%;
+    /* Parado: solo se mueve al pasar el ratón */
+    animation: conducir 3.2s ease-in-out infinite;
+    animation-play-state: paused;
+}
+
+.coche:hover img,
+.coche:focus img {
+    animation-play-state: running;
+}
+
+.coche figcaption {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #8a8a8a;
+    transition: opacity 0.3s;
+}
+
+.coche:hover figcaption {
+    opacity: 0;
+}
+
+/* Avanza hacia donde mira el morro: sale por la izquierda y vuelve por la derecha */
+@keyframes conducir {
+    0%     { transform: translateX(0); }
+    45%    { transform: translateX(-110vw); }
+    45.01% { transform: translateX(110vw); }
+    100%   { transform: translateX(0); }
+}
+
+.lema {
+    margin: 24px 0 0;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #8a8a8a;
+}
+
+
+/* ===== TRANSICIÓN: BLANCO → GRIS CLARO CON UN TOQUE BEIGE ===== */
+
+.transicion {
+    padding: 120px 5%;
+    background: linear-gradient(var(--blanco), var(--crema));
+    text-align: center;
+}
+
+.frase {
+    margin: 0;
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 54px;
+    line-height: 1.15;
+}
+
+.maquina {
+    margin-top: 30px;
+    font-family: 'Special Elite', 'Courier New', monospace;
+    font-size: 16px;
+    color: var(--gris);
+}
+
+
+/* ===== GNX: PORTADA Y VINILO ===== */
+
+.gnx-seccion {
+    background-color: var(--crema);
+    padding: 80px 5% 100px;
+}
+
+.gnx {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px 110px;
+}
+
+.disco {
+    position: relative;
+    width: 440px;
+    max-width: 70%;
+    aspect-ratio: 1;
+    margin-right: 90px;
+    cursor: pointer;
+    outline: none;
+}
+
+.funda {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    transition: transform 0.5s;
+}
+
+/* El vinilo gira siempre, escondido detrás de la portada */
+.vinilo {
+    position: absolute;
+    top: 3%;
+    left: 18%;
+    width: 94%;
+    height: 94%;
+    z-index: 1;
+    animation: girar 5s linear infinite;
+    transition: left 0.7s;
+}
+
+/* Al pasar el ratón el vinilo sale por la derecha */
+.disco:hover .vinilo,
+.disco:focus .vinilo {
+    left: 45%;
+}
+
+.disco:hover .funda,
+.disco:focus .funda {
+    transform: translateX(-20px);
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+.gnx-texto {
+    flex: 1;
+    min-width: 280px;
+}
+
+
+/* Letras con serifa, como en la portada de GNX */
+.gnx-texto h2 {
+    margin: 10px 0 0;
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 130px;
+    line-height: 0.9;
+}
+
+.subtitulo {
+    margin: 6px 0 24px;
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.pista {
+    font-size: 14px;
+    color: var(--gris);
+}
+
+
+/* ===== CANCIONES DE DAMN. ===== */
+
+.damn {
+    background-color: var(--negro);
+    color: var(--blanco);
+    padding: 70px 5%;
+    text-align: center;
+}
+
+.damn p {
+    margin: 0;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 48px;
+    line-height: 1.2;
+}
+
+.damn span {
+    transition: color 0.3s;
+}
+
+.damn .rojo {
+    color: #D0262C;
+}
+
+.damn span:hover {
+    color: var(--gris);
+}
+
+.damn .pie-damn {
+    margin-top: 20px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 15px;
+    color: #AAAAAA;
+}
+
+
+/* ===== DISCOGRAFÍA ===== */
+
+.discos-seccion {
+    background-color: var(--blanco);
+    padding: 90px 5%;
+}
+
+.grupo {
+    max-width: 1140px;
+    margin: 0 auto 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--negro);
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.discos {
+    max-width: 1140px;
+    margin: 0 auto 60px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px 16px;
+}
+
+.album {
+    width: 148px;
+    margin: 0;
+}
+
+/* Las portadas empiezan en blanco y negro, como GNX */
+.album img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.4s, transform 0.4s;
+}
+
+.album:hover img {
+    filter: grayscale(0%);
+    transform: translateY(-6px);
+}
+
+.album figcaption {
+    margin-top: 10px;
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+.album span {
+    display: block;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 13px;
+    color: var(--gris);
+}
+
+
+/* ===== CRONOLOGÍA (TOQUE BEIGE) ===== */
+
+.beige {
+    background-color: var(--beige);
+    padding: 90px 5%;
+}
+
+.beige .seccion-titulo {
+    margin-bottom: 40px;
+}
+
+.cronologia {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    font-family: 'Special Elite', 'Courier New', monospace;
+    font-size: 18px;
+}
+
+.cronologia li {
+    padding: 14px 0;
+    border-bottom: 1px dashed #A8916F;
+    transition: padding-left 0.3s;
+}
+
+.cronologia li:hover {
+    padding-left: 14px;
+}
+
+.cronologia span {
+    display: inline-block;
+    width: 80px;
+    font-weight: bold;
+}
+
+
+/* ===== PORTADA: TEXTO, BOTÓN E INTERRUPTOR ===== */
+
+.intro {
+    max-width: 520px;
+    margin: 12px auto 0;
+    padding: 0 20px;
+    color: var(--gris-oscuro);
+}
+
+.portada-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px 30px;
+    margin-top: 26px;
+}
+
+/* Interruptor activado: el coche se mueve sin parar (animation-play-state) */
+.interruptor-check:checked ~ .coche img {
+    animation-play-state: running;
+}
+
+.interruptor-check:checked ~ .coche figcaption {
+    opacity: 0;
+}
+
+
+/* ===== ONDAS DE SONIDO EN SVG ===== */
+
+.ondas {
+    position: absolute;
+    right: -150px;
+    top: 0;
+    height: 100%;
+    width: 50px;
+}
+
+.ondas path {
+    fill: none;
+    stroke: #AAAAAA;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 260;
+    animation: onda 2.4s ease-in-out infinite;
+}
+
+.ondas path:nth-child(2) { animation-delay: 0.3s; }
+.ondas path:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes onda {
+    0%   { stroke-dashoffset: 260; opacity: 0; }
+    40%  { opacity: 1; }
+    100% { stroke-dashoffset: -260; opacity: 0; }
+}
+
+
+/* ===== NOVEDADES ===== */
+
+.novedades {
+    background-color: var(--crema);
+    padding: 90px 5%;
+}
+
+.tarjetas {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.tarjeta {
+    flex: 1;
+    min-width: 260px;
+    background-color: var(--blanco);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12);
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background-color: #EDEDED;
+    filter: grayscale(100%);
+    transition: filter 0.4s;
+}
+
+.tarjeta:hover img {
+    filter: grayscale(0%);
+}
+
+.tarjeta-texto {
+    padding: 20px;
+}
+
+.tarjeta h3 {
+    margin: 0 0 8px;
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 26px;
+    line-height: 1.1;
+}
+
+.fecha {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: var(--gris);
+}
+
+.tarjeta a {
+    color: var(--negro);
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.tarjeta a:hover {
+    color: var(--gris);
+}
+
+/* Encuadre de la foto de la Super Bowl: Kendrick y el coche a la vista */
+.tarjeta .foto-superbowl {
+    object-position: 12% 85%;
+}
+
+
+/* ===== MÓVIL ===== */
+
+@media (max-width: 768px) {
+    .coche {
+        margin-top: 12px;
+    }
+
+    .frase {
+        font-size: 34px;
+    }
+
+    .damn p {
+        font-size: 32px;
+    }
+
+    .gnx-texto h2 {
+        font-size: 90px;
+    }
+
+    .disco {
+        margin-right: 0;
+    }
+
+    .disco:hover .vinilo,
+    .disco:focus .vinilo {
+        left: 30%;
+    }
+
+    .ondas {
+        display: none;
+    }
+
+    .album {
+        width: calc(50% - 8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .coche img,
+    .vinilo,
+    .ondas path {
+        animation: none;
+    }
+}

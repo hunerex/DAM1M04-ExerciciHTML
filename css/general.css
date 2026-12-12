@@ -1,0 +1,446 @@
+/* ===== VARIABLES (colores de la web) ===== */
+
+:root {
+    --negro: #101010;
+    --blanco: #FFFFFF;
+    --crema: #F3EFE9;
+    --beige: #E9DCC8;
+    --rojo: #B51F24;
+    --gris: #777777;
+    --gris-oscuro: #555555;
+    --gris-claro: #DDDDDD;
+}
+
+
+/* ===== BASE ===== */
+
+body {
+    margin: 0;
+    background-color: var(--blanco);
+    color: var(--negro);
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1, h2, h3 {
+    font-weight: normal;
+}
+
+/* Letra de máquina de escribir */
+.maquina {
+    font-family: 'Special Elite', 'Courier New', monospace;
+}
+
+:focus-visible {
+    outline: 2px solid var(--negro);
+    outline-offset: 3px;
+}
+
+
+/* ===== CABECERA DE CADA PÁGINA INTERIOR ===== */
+
+.pagina-portada {
+    padding: 90px 5% 70px;
+    background: linear-gradient(var(--blanco), var(--crema));
+    text-align: center;
+}
+
+.pagina-portada h1 {
+    margin: 0;
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 110px;
+    line-height: 1;
+}
+
+.pagina-portada p {
+    max-width: 600px;
+    margin: 16px auto 0;
+    color: var(--gris-oscuro);
+}
+
+
+/* ===== TÍTULOS DE SECCIÓN ===== */
+
+.etiqueta {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gris);
+}
+
+.seccion-titulo {
+    margin: 0;
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 72px;
+    line-height: 1;
+    text-align: center;
+}
+
+.seccion-sub {
+    margin: 10px 0 50px;
+    text-align: center;
+    color: var(--gris);
+}
+
+.contenido {
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+
+/* ===== BOTONES ===== */
+
+.boton {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 14px 32px;
+    background-color: var(--negro);
+    color: var(--blanco);
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    border: 2px solid var(--negro);
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.boton:hover {
+    background-color: var(--blanco);
+    color: var(--negro);
+}
+
+.boton-borde {
+    background-color: transparent;
+    color: var(--negro);
+}
+
+.boton-borde:hover {
+    background-color: var(--negro);
+    color: var(--blanco);
+}
+
+
+
+/* ===== CABECERA ===== */
+
+.cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 5%;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--negro);
+    text-decoration: none;
+}
+
+.marca img {
+    width: 40px;
+    height: 40px;
+}
+
+.cabecera ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.menu a {
+    color: var(--gris-oscuro);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+/* Página activa */
+.menu a:hover,
+.menu a.activa {
+    color: var(--negro);
+    border-color: var(--negro);
+}
+
+
+/* ===== MENÚ HAMBURGUESA (solo en móvil) ===== */
+
+.menu-check {
+    position: absolute;
+    opacity: 0;
+}
+
+.menu-boton {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+}
+
+.menu-boton span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background-color: var(--negro);
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Las tres rayas se convierten en una X */
+.menu-check:checked + .menu-boton span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-check:checked + .menu-boton span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-check:checked + .menu-boton span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.menu-check:focus-visible + .menu-boton {
+    outline: 2px solid var(--negro);
+}
+
+
+/* ===== BARRA DE PROGRESO Y APARICIÓN AL HACER SCROLL ===== */
+
+.progreso {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--negro);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+/* Solo en navegadores que lo soportan (Chrome, Edge) */
+@supports (animation-timeline: scroll()) {
+    .progreso {
+        animation: progreso linear both;
+        animation-timeline: scroll(root);
+    }
+
+    .revelar {
+        animation: aparecer linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+@keyframes progreso {
+    to { transform: scaleX(1); }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ===== MÓVIL ===== */
+
+@media (max-width: 768px) {
+    .menu-boton {
+        display: flex;
+    }
+
+    .menu {
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s;
+    }
+
+    .menu-check:checked ~ .menu {
+        max-height: 300px;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 0;
+    }
+
+    .menu a {
+        display: block;
+        padding: 12px 0;
+    }
+
+    .pagina-portada h1 {
+        font-size: 64px;
+    }
+
+    .seccion-titulo {
+        font-size: 52px;
+    }
+}
+
+/* ===== INTERRUPTOR (checkbox + :checked) ===== */
+
+.interruptor-check {
+    position: absolute;
+    opacity: 0;
+}
+
+.interruptor {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--gris-oscuro);
+    cursor: pointer;
+}
+
+.interruptor-pista {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    border-radius: 13px;
+    background-color: var(--gris-claro);
+    transition: background-color 0.3s;
+}
+
+.interruptor-pista::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--blanco);
+    transition: transform 0.3s;
+}
+
+/* El interruptor puede estar en cualquier parte después de la casilla */
+.interruptor-check:checked ~ * .interruptor-pista {
+    background-color: var(--negro);
+}
+
+.interruptor-check:checked ~ * .interruptor-pista::after {
+    transform: translateX(20px);
+}
+
+.interruptor-check:focus-visible ~ * .interruptor-pista {
+    outline: 2px solid var(--negro);
+    outline-offset: 3px;
+}
+
+
+/* ===== MENOS MOVIMIENTO ===== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .revelar,
+    .progreso {
+        animation: none !important;
+    }
+}
+
+/* ===== PIE ===== */
+
+.pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 28px 5%;
+    background-color: var(--negro);
+    color: var(--blanco);
+}
+
+.pie p {
+    margin: 0;
+}
+
+.pie-marca {
+    font-family: 'Tinos', 'Times New Roman', serif;
+    font-size: 26px;
+}
+
+.pie-marca span {
+    margin-left: 10px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.redes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 10px;
+}
+
+.redes a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #444444;
+    border-radius: 50%;
+    color: var(--blanco);
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.redes svg {
+    width: 20px;
+    height: 20px;
+}
+
+.redes a:hover {
+    background-color: var(--blanco);
+    color: var(--negro);
+    transform: translateY(-4px);
+}
+
+/* Copyright alineado a la derecha */
+.copyright {
+    text-align: right;
+}
